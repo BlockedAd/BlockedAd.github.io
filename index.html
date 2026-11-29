@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlockedAd – Free Ad Blocker for Android (No Root)</title>
+<meta name="description" content="BlockedAd is a free ad blocker for Android. Blocks ads, trackers and dangerous sites in all apps, games and browsers. No root, no account, nothing leaves your phone.">
+<link rel="canonical" href="https://blockedad.github.io/">
+<link rel="icon" type="image/png" href="img/icon.png">
+<meta name="theme-color" content="#0e1511">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BlockedAd – Free Ad Blocker for Android">
+<meta property="og:description" content="Blocks ads, trackers and dangerous sites in all apps, games and browsers. No root, no account.">
+<meta property="og:url" content="https://blockedad.github.io/">
+<meta property="og:image" content="https://blockedad.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BlockedAd","operatingSystem":"Android 8.0 or newer","applicationCategory":"UtilitiesApplication","softwareVersion":"0.6.4","description":"Free ad blocker for Android. Blocks ads, trackers and dangerous sites in all apps, games and browsers. No root, no account.","url":"https://blockedad.github.io/","downloadUrl":"https://blockedad.gumroad.com/l/app?ref=website","image":"https://blockedad.github.io/img/icon.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+<style>
+:root{--bg:#0e1511;--bg2:#121c16;--card:#17221b;--line:#24342a;--text:#f1f5f2;--muted:#a3b2a9;--green:#6fd39b;--brand:#1c7f4a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--green)}
+img,video{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(14,21,17,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;height:104px;gap:28px}
+.logo{display:flex;align-items:center;gap:18px;text-decoration:none;color:var(--text)}
+.logo img{width:76px;height:76px;border-radius:20px;box-shadow:0 0 0 1px #2c4a37,0 8px 28px rgba(28,127,74,.55)}
+.logo span{font-size:40px;font-weight:800;letter-spacing:-1px}
+.top nav{margin-left:auto;display:flex;gap:26px;align-items:center}
+.top nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:15px}
+.top nav a:hover{color:var(--text)}
+.top nav .small-btn{background:var(--green);color:#082414;padding:9px 18px;border-radius:10px;font-weight:700}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 75% 40%,rgba(28,127,74,.45),transparent 70%),radial-gradient(600px 400px at 10% 0%,rgba(111,211,155,.12),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:90px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #2f4a3a;background:rgba(111,211,155,.08);color:var(--green);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:22px}
+h1{font-size:62px;line-height:1.05;letter-spacing:-1.5px;margin:0 0 22px;font-weight:800}
+h1 em{font-style:normal;color:var(--green)}
+.lead{font-size:20px;color:var(--muted);margin:0 0 34px;max-width:540px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--green);color:#082414;font-weight:800;font-size:19px;padding:17px 30px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(111,211,155,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:24px;height:24px}
+.meta{margin-top:14px;font-size:14px;color:var(--muted)}
+.meta a{color:var(--muted)}
+.phones{position:relative;height:560px}
+.phone{position:absolute;width:250px;border-radius:34px;border:8px solid #1b231e;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(111,211,155,.18)}
+.phone img{display:block;width:100%;height:auto}
+.phone.back{left:12%;top:50px;transform:rotate(-8deg);opacity:.9}
+.phone.front{right:10%;top:0;transform:rotate(4deg)}
+/* promises */
+.promises{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.promises .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:26px;padding-bottom:26px}
+.promise{display:flex;align-items:center;gap:12px;font-weight:600}
+.promise svg{flex:none;width:30px;height:30px;color:var(--green)}
+/* sections */
+section{padding:96px 0}
+.kicker{color:var(--green);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;margin-bottom:10px}
+h2{font-size:42px;line-height:1.15;letter-spacing:-1px;margin:0 0 16px}
+.sub{color:var(--muted);font-size:18px;max-width:640px;margin:0 0 48px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.f{background:linear-gradient(180deg,var(--card),#131c16);border:1px solid var(--line);border-radius:20px;padding:28px}
+.f .ic{width:52px;height:52px;border-radius:14px;background:rgba(111,211,155,.12);display:grid;place-items:center;margin-bottom:18px}
+.f .ic svg{width:28px;height:28px;color:var(--green)}
+.f h3{margin:0 0 8px;font-size:20px}
+.f p{margin:0;color:var(--muted);font-size:16px}
+/* videos */
+#videos{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vbtn{position:relative;display:block;width:100%;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s}
+.vbtn:hover{transform:translateY(-3px);border-color:var(--green)}
+.vbtn img{display:block;width:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:rgba(111,211,155,.95);box-shadow:0 8px 30px rgba(0,0,0,.5);transition:transform .2s}
+.play:after{content:"";position:absolute;left:31px;top:24px;border-left:24px solid #082414;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.vbtn:hover .play{transform:scale(1.1)}
+.vmain{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;margin-bottom:24px}
+.vmain img{aspect-ratio:16/9}
+.vshorts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.vs{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.vs img{aspect-ratio:9/16;background:#000}
+.vs .play{top:calc(50% - 22px);width:60px;height:60px;margin:-30px 0 0 -30px}
+.vs .play:after{left:24px;top:18px;border-left-width:19px;border-top-width:12px;border-bottom-width:12px}
+.vs p{margin:0;padding:12px 16px;font-weight:600;font-size:15px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,9,7,.92);display:flex;align-items:center;justify-content:center;padding:56px 16px 16px}
+.lb[hidden]{display:none}
+.lb video{max-width:min(100%,1200px);max-height:100%;border-radius:14px;background:#000;box-shadow:0 20px 80px rgba(0,0,0,.7)}
+.lb-x{position:absolute;top:10px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#1d2a22;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.lb-x:hover{background:var(--green);color:#082414}
+/* pro */
+.pro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;background:radial-gradient(600px 300px at 100% 0%,rgba(28,127,74,.35),transparent 70%),var(--card);border:1px solid var(--line);border-radius:28px;padding:56px}
+.pro ul{list-style:none;padding:0;margin:0;columns:1}
+.pro li{padding:8px 0 8px 34px;position:relative;color:var(--text)}
+.pro li:before{content:"";position:absolute;left:0;top:12px;width:20px;height:20px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23082414' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
+.price{font-size:15px;color:var(--muted);margin:22px 0 0}
+.price b{color:var(--text);font-size:22px}
+/* install */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--green);color:#082414;font-weight:800;margin-bottom:14px}
+.step p{margin:0;color:var(--muted);font-size:15.5px}
+.step b{color:var(--text)}
+/* privacy */
+.privacy{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+.privacy .shield{width:140px;height:140px;color:var(--green);filter:drop-shadow(0 0 30px rgba(111,211,155,.35))}
+.privacy p{color:var(--muted);font-size:18px;margin:0 0 12px}
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--green);font-size:24px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin:12px 0 0}
+/* final cta */
+.final{text-align:center;background:radial-gradient(700px 350px at 50% 100%,rgba(28,127,74,.45),transparent 70%)}
+.final img{width:96px;height:96px;border-radius:24px;margin-bottom:22px;box-shadow:0 10px 40px rgba(28,127,74,.6)}
+.final .sub{margin-left:auto;margin-right:auto}
+footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+footer .logo img{width:32px;height:32px;border-radius:9px;box-shadow:none}
+footer .logo span{font-size:18px}
+footer a{color:var(--muted)}
+@media (max-width:960px){
+ .top nav a:not(.small-btn){display:none}
+ .hero .wrap{grid-template-columns:1fr;padding-top:44px;padding-bottom:60px}
+ h1{font-size:44px}
+ .phones{height:460px;max-width:420px;margin:0 auto;width:100%}
+ .phone{width:200px}
+ .promises .wrap,.steps,.vshorts{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:1fr}
+ .pro{grid-template-columns:1fr;padding:32px}
+ h2{font-size:32px}
+ section{padding:64px 0}
+ .privacy{grid-template-columns:1fr}
+ .privacy .shield{width:90px;height:90px}
+}
+@media (max-width:520px){
+ .wrap{padding:0 16px}
+ .top .wrap{height:84px}
+ .logo span{font-size:30px}
+ .logo img{width:58px;height:58px;border-radius:16px}
+ h1{font-size:36px}
+ .promises .wrap{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ .phones{height:400px}
+ .phone{width:170px}
+ .btn{width:100%;justify-content:center}
+}
+@media (max-width:400px){
+ .top nav{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+ <symbol id="i-noad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 4l16 16"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></symbol>
+ <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4m0 3h.01"/></symbol>
+ <symbol id="i-tap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+ <symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 01-15.5 6.3M3 12A9 9 0 0118.5 5.7"/><path d="M18.5 2v3.7h-3.7M5.5 22v-3.7h3.7"/></symbol>
+ <symbol id="i-root" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/><path d="M3 3l18 18"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
+ <symbol id="i-free" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12l-8 8-9-9V3h8l9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+</svg>
+
+<div class="top">
+ <div class="wrap">
+  <a class="logo" href="#"><img src="img/icon.png" alt="BlockedAd logo"><span>BlockedAd</span></a>
+  <nav>
+   <a href="#features">Features</a><a href="#videos">Videos</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="how-to-block-ads-on-android/">Guide</a>
+   <a class="small-btn" href="https://blockedad.gumroad.com/l/app?ref=website">Download</a>
+  </nav>
+ </div>
+</div>
+
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <div class="badge"><svg width="16" height="16"><use href="#i-shield"/></svg> Free ad blocker for Android</div>
+   <h1>Block ads in <em>every app</em>, game and browser.</h1>
+   <p class="lead">BlockedAd stops ads, trackers and dangerous sites on your whole phone. No root. No account. Nothing leaves your phone.</p>
+   <a class="btn" href="https://blockedad.gumroad.com/l/app?ref=website"><svg><use href="#i-dl"/></svg> Download free</a>
+   <p class="meta">Version 0.6.4 · Android 8.0+ · <a href="https://github.com/BlockedAd/updates/releases/latest/download/blockedad.apk">Direct APK download</a></p>
+  </div>
+  <div class="phones">
+   <div class="phone back"><img src="img/02-options.jpg" alt="BlockedAd blocking options" width="1080" height="2400"></div>
+   <div class="phone front"><img src="img/01-main.jpg" alt="BlockedAd main screen, protection is on" width="1080" height="2400"></div>
+  </div>
+ </div>
+</div>
+
+<div class="promises">
+ <div class="wrap">
+  <div class="promise"><svg><use href="#i-free"/></svg>Free forever</div>
+  <div class="promise"><svg><use href="#i-root"/></svg>No root needed</div>
+  <div class="promise"><svg><use href="#i-user"/></svg>No account</div>
+  <div class="promise"><svg><use href="#i-lock"/></svg>Nothing leaves your phone</div>
+ </div>
+</div>
+
+<section id="features">
+ <div class="wrap">
+  <div class="kicker">Features</div>
+  <h2>Everything you need. Free.</h2>
+  <p class="sub">BlockedAd works on the whole phone, not only in one browser.</p>
+  <div class="features">
+   <div class="f"><div class="ic"><svg><use href="#i-noad"/></svg></div><h3>Ads in apps and games</h3><p>Banners and pop-up video ads are blocked before they load.</p></div>
+   <div class="f"><div class="ic"><svg><use href="#i-eye"/></svg></div><h3>Trackers</h3><p>Hidden services that record what you do are blocked.</p></div>
+   <div class="f"><div class="ic"><svg><use href="#i-warn"/></svg></div><h3>Dangerous sites</h3><p>Fake login pages, scams, ransomware and crypto miners.</p></div>
+   <div class="f"><div class="ic"><svg><use href="#i-tap"/></svg></div><h3>Allow with one tap</h3><p>Allow an app or website that doesn't work. Pause for 5 minutes or 1 hour.</p></div>
+   <div class="f"><div class="ic"><svg><use href="#i-list"/></svg></div><h3>See what was blocked</h3><p>Recently blocked addresses and a weekly report.</p></div>
+   <div class="f"><div class="ic"><svg><use href="#i-sync"/></svg></div><h3>Always up to date</h3><p>Blocklists update automatically every day.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="videos">
+ <div class="wrap">
+  <div class="kicker">Videos</div>
+  <h2>See BlockedAd in action</h2>
+  <p class="sub">Tap a video to play it.</p>
+<button class="vmain vbtn" data-v="video/how-it-works.mp4" data-wide="1" aria-label="Play video: How BlockedAd works"><img src="video/how-it-works.jpg" alt="How BlockedAd works" loading="lazy"><span class="play"></span></button>
+  <div class="vshorts">
+   <button class="vs vbtn" data-v="video/before-after.mp4" aria-label="Play video: Before and after"><img src="video/before-after.jpg" alt="" loading="lazy"><span class="play"></span><p>Before and after</p></button>
+   <button class="vs vbtn" data-v="video/games.mp4" aria-label="Play video: Ads in games"><img src="video/games.jpg" alt="" loading="lazy"><span class="play"></span><p>Ads in games</p></button>
+   <button class="vs vbtn" data-v="video/no-more-ads.mp4" aria-label="Play video: No more pop-up ads"><img src="video/no-more-ads.jpg" alt="" loading="lazy"><span class="play"></span><p>No more pop-up ads</p></button>
+   <button class="vs vbtn" data-v="video/family-mode.mp4" aria-label="Play video: Family mode"><img src="video/family-mode.jpg" alt="" loading="lazy"><span class="play"></span><p>Family mode</p></button>
+  </div>
+  <div class="lb" id="lb" hidden><button class="lb-x" aria-label="Close video">&times;</button><video id="lbv" controls playsinline></video></div>
+ </div>
+</section>
+
+<section id="pro">
+ <div class="wrap">
+  <div class="pro">
+   <div>
+    <div class="kicker">Optional</div>
+    <h2>Want even more control? Try Pro version.</h2>
+    <p class="sub" style="margin-bottom:0">All free features stay free. Pro adds extra tools and is 7 days free in the app, no card needed.</p>
+    <p class="price"><b>€14.99</b> per year or <b>€49.99</b> once · one key for up to 5 phones · <a href="https://blockedad.gumroad.com/l/fpfca?ref=website">Get Pro</a></p>
+   </div>
+   <ul>
+    <li>Firewall: block the internet for chosen apps</li>
+    <li>Block new apps until you allow them</li>
+    <li>Family mode with PIN and safe search</li>
+    <li>Statistics per app and scheduled blocking</li>
+    <li>Your own blocklist and encrypted DNS</li>
+    <li>Backup of your settings</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="install" style="padding-top:0">
+ <div class="wrap">
+  <div class="kicker">Install</div>
+  <h2>Ready in one minute</h2>
+  <p class="sub">BlockedAd isn't on Google Play, because Play doesn't allow ad blockers for other apps.</p>
+  <div class="steps">
+   <div class="step"><p>Open the <a href="https://blockedad.gumroad.com/l/app?ref=website">download page</a>, enter <b>0</b> as the price and your email, tap <b>Get</b>. No card needed.</p></div>
+   <div class="step"><p>Open <b>blockedad.apk</b>. If Android asks, allow installing from this source.</p></div>
+   <div class="step"><p>If Play Protect suggests a scan, tap <b>Scan app</b>, then <b>Install</b>.</p></div>
+   <div class="step"><p>Open BlockedAd, tap the big button and allow the VPN with <b>OK</b>.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="privacy" style="padding-top:0">
+ <div class="wrap">
+  <div class="privacy">
+   <svg class="shield"><use href="#i-shield"/></svg>
+   <div>
+    <div class="kicker">Privacy</div>
+    <h2>Private by design</h2>
+    <p>No account, no servers of ours, no data collected. BlockedAd uses Android's local VPN only to refuse connections to ad and tracker addresses. Your traffic is not routed anywhere and your IP address doesn't change.</p>
+    <p style="font-size:15px">This website has no cookies, no analytics and no trackers.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+ <div class="wrap faq">
+  <div class="kicker">FAQ</div>
+  <h2>Questions</h2>
+  <details><summary>Is BlockedAd really free?</summary><p>Yes. Blocking ads, trackers and dangerous sites is free forever. Pro is optional.</p></details>
+  <details><summary>Why is it not on Google Play?</summary><p>Google Play does not allow apps that block ads in other apps. That is why ad blockers of this kind are offered outside Google Play.</p></details>
+  <details><summary>Does it block ads in YouTube, Facebook or Instagram?</summary><p>No. Those ads come from the same servers as the videos and posts, so no blocker of this kind can remove them. No blocker can guarantee that every ad is blocked.</p></details>
+  <details><summary>Do I need root?</summary><p>No. It works on any phone with Android 8.0 or newer.</p></details>
+  <details><summary>Can I use it with another VPN?</summary><p>No. Android allows only one VPN at a time.</p></details>
+  <details><summary>Which languages does the app have?</summary><p>20 languages: English, German, Spanish, French, Bosnian, Croatian, Serbian, Portuguese, Italian, Romanian, Turkish, Indonesian, Vietnamese, Russian, Arabic, Hindi, Thai, Chinese, Japanese and Korean. The app uses your phone's language.</p></details>
+ </div>
+</section>
+
+<section class="final">
+ <div class="wrap">
+  <img src="img/icon.png" alt="BlockedAd logo">
+  <h2>Fewer ads, starting today.</h2>
+  <p class="sub">Free, private and ready in one minute.</p>
+  <a class="btn" href="https://blockedad.gumroad.com/l/app?ref=website"><svg><use href="#i-dl"/></svg> Download free</a>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <a class="logo" href="#"><img src="img/icon.png" alt=""><span>BlockedAd</span></a>
+  <span>Questions: <a href="mailto:blockedad@hotmail.com">blockedad@hotmail.com</a></span>
+  <a href="how-to-block-ads-on-android/">How to block ads on Android</a>
+  <a href="https://github.com/BlockedAd/updates">GitHub</a>
+ </div>
+</footer>
+<script>
+(function(){
+ var lb=document.getElementById('lb'),v=document.getElementById('lbv'),last;
+ function close(){v.pause();v.removeAttribute('src');v.load();lb.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+ document.querySelectorAll('.vbtn').forEach(function(b){b.addEventListener('click',function(){
+  last=b;v.src=b.getAttribute('data-v');lb.hidden=false;document.body.style.overflow='hidden';
+  var p=v.play();if(p&&p.catch)p.catch(function(){});lb.querySelector('.lb-x').focus();
+ })});
+ lb.querySelector('.lb-x').addEventListener('click',close);
+ lb.addEventListener('click',function(e){if(e.target===lb)close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()});
+})();
+</script>
+</body>
+</html>
