@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como bloquear anúncios no Android: em todos os apps, jogos e navegadores (grátis, sem root)</title>
+<meta name="description" content="Bloqueie os anúncios em todo o seu celular Android em um minuto: em apps, jogos, qualquer navegador e na maioria dos anúncios em tela cheia. Grátis, sem root, sem conta. Guia passo a passo.">
+<link rel="canonical" href="https://blockedad.github.io/pt/bloquear-anuncios-android/">
+<link rel="alternate" hreflang="en" href="https://blockedad.github.io/how-to-block-ads-on-android/">
+<link rel="alternate" hreflang="de" href="https://blockedad.github.io/de/werbung-blockieren-android/">
+<link rel="alternate" hreflang="es" href="https://blockedad.github.io/es/bloquear-anuncios-android/">
+<link rel="alternate" hreflang="fr" href="https://blockedad.github.io/fr/bloquer-pub-android/">
+<link rel="alternate" hreflang="pt" href="https://blockedad.github.io/pt/bloquear-anuncios-android/">
+<link rel="alternate" hreflang="x-default" href="https://blockedad.github.io/how-to-block-ads-on-android/">
+<link rel="icon" type="image/png" href="https://blockedad.github.io/img/icon.png">
+<meta name="theme-color" content="#0e1511">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Como bloquear anúncios no Android – em todos os apps, jogos e navegadores">
+<meta property="og:description" content="Tire os anúncios de todo o seu celular em um minuto. Grátis, sem root, sem conta.">
+<meta property="og:url" content="https://blockedad.github.io/pt/bloquear-anuncios-android/">
+<meta property="og:image" content="https://blockedad.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","inLanguage":"pt-BR","headline":"Como bloquear anúncios no Android: em todos os apps, jogos e navegadores","description":"Bloqueie os anúncios em todo o seu celular Android em um minuto. Grátis, sem root, sem conta.","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"BlockedAd","url":"https://blockedad.github.io/"},"publisher":{"@type":"Organization","name":"BlockedAd","logo":{"@type":"ImageObject","url":"https://blockedad.github.io/img/icon.png"}},"mainEntityOfPage":"https://blockedad.github.io/pt/bloquear-anuncios-android/","image":"https://blockedad.github.io/img/share.png"}
+</script>
+<style>
+:root{--bg:#0e1511;--bg2:#121c16;--card:#17221b;--line:#24342a;--text:#f1f5f2;--muted:#a3b2a9;--green:#6fd39b;--brand:#1c7f4a;--no:#e59a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--green)}
+img{max-width:100%}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:10;background:rgba(14,21,17,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{max-width:1160px;display:flex;align-items:center;height:84px;gap:20px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text)}
+.logo img{width:54px;height:54px;border-radius:15px;box-shadow:0 0 0 1px #2c4a37,0 8px 24px rgba(28,127,74,.5)}
+.logo span{font-size:28px;font-weight:800;letter-spacing:-.5px}
+.top nav{margin-left:auto}
+.small-btn{background:var(--green);color:#082414;padding:9px 18px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px}
+header.intro{background:radial-gradient(800px 400px at 80% 0%,rgba(28,127,74,.35),transparent 70%);padding:64px 0 44px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--green);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;margin-bottom:10px}
+h1{font-size:46px;line-height:1.1;letter-spacing:-1px;margin:0 0 18px;font-weight:800}
+.lead{font-size:19px;color:var(--muted);margin:0 0 26px}
+.updated{font-size:14px;color:var(--muted);margin-top:18px}
+main{padding:40px 0 20px}
+h2{scroll-margin-top:104px;font-size:30px;line-height:1.2;letter-spacing:-.5px;margin:56px 0 14px}
+h3{font-size:20px;margin:28px 0 8px}
+p,li{color:#d6dfd9}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px}
+.toc p{margin:0 0 8px;font-weight:700;color:var(--text)}
+.toc ol{margin:0;padding-left:22px}
+.toc li{margin:4px 0}
+.path{display:inline;background:#1d2a22;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:15.5px;color:var(--text)}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:14px;padding:18px 22px;margin:22px 0}
+.box p{margin:0}
+.box p+p{margin-top:10px}
+.box.big p{font-size:21px;line-height:1.5;font-weight:600;color:var(--text)}
+.kinds{display:grid;gap:16px;margin:22px 0}
+.kind{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.kind h3{margin:0 0 6px;display:flex;align-items:center;gap:12px}
+.num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#082414;font-weight:800;font-size:17px}
+.kind p{margin:0}
+.kind .fix{margin-top:10px;color:var(--text)}
+.kind .fix b{color:var(--green)}
+.cmp{width:100%;border-collapse:collapse;margin:20px 0;font-size:16px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left;vertical-align:top}
+.cmp th{color:var(--text);font-weight:700}
+.cmp td{color:#d6dfd9}
+.cmp .yes{color:var(--green);font-weight:700;white-space:nowrap}
+.cmp .no{color:var(--no);font-weight:700;white-space:nowrap}
+.steps{counter-reset:s;margin:20px 0}
+.step{position:relative;padding:0 0 18px 56px;counter-increment:s}
+.step:before{content:counter(s);position:absolute;left:0;top:0;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--green);color:#082414;font-weight:800}
+.step p{margin:0;padding-top:5px}
+.cta{background:radial-gradient(500px 250px at 100% 0%,rgba(28,127,74,.35),transparent 70%),var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;margin:30px 0}
+.cta h3{margin-top:0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#082414;font-weight:800;font-size:18px;padding:14px 26px;border-radius:14px;text-decoration:none}
+.btn svg{width:22px;height:22px}
+.meta{font-size:14px;color:var(--muted);margin:12px 0 0}
+.meta a{color:var(--muted)}
+.pro{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;background:radial-gradient(600px 300px at 100% 0%,rgba(28,127,74,.4),transparent 70%),var(--card);border:1px solid #2f4a3a;border-radius:24px;padding:32px;margin:24px 0}
+.pro ul{list-style:none;padding:0;margin:0}
+.pro li{padding:7px 0 7px 32px;position:relative;font-size:16px}
+.pro li b{color:var(--text)}
+.pro li:before{content:"";position:absolute;left:0;top:11px;width:20px;height:20px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23082414' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
+.pro-buy{background:rgba(14,21,17,.55);border:1px solid var(--line);border-radius:18px;padding:24px}
+.pro-buy p{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+.pro-price{font-size:16px}
+.pro-price b{color:var(--text);font-size:26px}
+@media (max-width:760px){.pro{grid-template-columns:1fr;padding:22px}}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--green);font-size:24px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin:10px 0 0}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+footer a{color:var(--muted)}
+footer .logo img{width:32px;height:32px;border-radius:9px;box-shadow:none}
+footer .logo span{font-size:18px}
+@media (max-width:600px){
+ .wrap{padding:0 16px}
+ .top .wrap{height:72px}
+ .logo img{width:44px;height:44px;border-radius:12px}
+ .logo span{font-size:22px}
+ h1{font-size:34px}
+ h2{font-size:25px}
+ header.intro{padding:40px 0 30px}
+ .btn{width:100%;justify-content:center}
+ .cta{padding:22px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></symbol>
+</svg>
+
+<div class="top">
+ <div class="wrap">
+  <a class="logo" href="../../"><img src="https://blockedad.github.io/img/icon.png" alt="Logo do BlockedAd"><span>BlockedAd</span></a>
+  <nav><a class="small-btn" href="https://blockedad.gumroad.com/l/app?ref=guide-pt">Baixar</a></nav>
+ </div>
+</div>
+
+<header class="intro">
+ <div class="wrap">
+  <div class="kicker">Guia</div>
+  <h1>Como bloquear anúncios no Android</h1>
+  <p class="lead">Anúncios em jogos, banners em apps, pop-ups no navegador, anúncios em tela cheia que aparecem do nada. Você pode tirá-los de todo o seu celular em um minuto, grátis, sem root e em qualquer celular Android. Este guia mostra como.</p>
+  <a class="btn" href="https://blockedad.gumroad.com/l/app?ref=guide-pt"><svg><use href="#i-dl"/></svg> Baixe o BlockedAd grátis</a>
+  <p class="updated">Atualizado em 3 de dezembro de 2026 · O app está disponível em português.</p>
+ </div>
+</header>
+
+<main>
+ <div class="wrap">
+
+  <nav class="toc" aria-label="Conteúdo">
+   <p>Neste guia</p>
+   <ol>
+    <li><a href="#tipos">Três tipos de anúncios, uma solução</a></li>
+    <li><a href="#como">Como o BlockedAd para os anúncios</a></li>
+    <li><a href="#instalar">Bloqueie os anúncios em um minuto</a></li>
+    <li><a href="#o-que">O que exatamente é bloqueado</a></li>
+    <li><a href="#pro">BlockedAd Pro: controle total do seu celular</a></li>
+    <li><a href="#origem">Anúncios em tela cheia: elimine também a origem</a></li>
+    <li><a href="#perguntas">Perguntas</a></li>
+   </ol>
+  </nav>
+
+  <h2 id="tipos">1. Três tipos de anúncios, uma solução</h2>
+  <p>Os anúncios do seu celular vêm de três lugares. O BlockedAd cuida dos três, porque todos são carregados de servidores de publicidade na internet, e o BlockedAd impede que o seu celular chegue a esses servidores.</p>
+  <div class="kinds">
+   <div class="kind">
+    <h3><span class="num">1</span>Anúncios em apps e jogos</h3>
+    <p>Banners na parte de baixo da tela e anúncios em vídeo entre as fases.</p>
+    <p class="fix"><b>BlockedAd:</b> o anúncio não consegue carregar, então você continua assistindo, lendo ou jogando sem interrupções.</p>
+   </div>
+   <div class="kind">
+    <h3><span class="num">2</span>Anúncios no navegador</h3>
+    <p>Banners em sites, pop-ups e páginas que se abrem sozinhas.</p>
+    <p class="fix"><b>BlockedAd:</b> funciona em todos os navegadores do seu celular ao mesmo tempo, não só em um.</p>
+   </div>
+   <div class="kind">
+    <h3><span class="num">3</span>Anúncios em tela cheia que aparecem em todo lugar</h3>
+    <p>Anúncios na tela inicial, na tela de bloqueio ou por cima de outros apps. Quem mostra é um app instalado, muitas vezes uma lanterna, um limpador ou um app de papel de parede.</p>
+    <p class="fix"><b>BlockedAd:</b> a maioria desses anúncios é carregada dos mesmos servidores de publicidade e também é bloqueada. Com o Firewall opcional, você pode deixar esse app totalmente sem internet.</p>
+   </div>
+   <div class="kind">
+    <h3>Rastreadores e sites perigosos</h3>
+    <p>Serviços ocultos que registram o que você faz, e sites perigosos como páginas de login falsas, golpes e mineradores de criptomoedas.</p>
+    <p class="fix"><b>BlockedAd:</b> além dos anúncios, bloqueia também rastreadores e sites perigosos, para que seus dados e seu celular fiquem seguros.</p>
+   </div>
+  </div>
+
+  <h2 id="como">2. Como o BlockedAd para os anúncios</h2>
+  <p>Antes de um app ou site mostrar um anúncio, o seu celular pergunta o endereço do servidor de publicidade. O BlockedAd confere cada endereço com listas de bloqueio de servidores conhecidos de publicidade, rastreamento e perigo, que são atualizadas automaticamente todos os dias. Os endereços de anúncios são recusados, então o anúncio nunca chega à sua tela. Todo o resto funciona normalmente.</p>
+  <p>Para isso, o BlockedAd usa a <b>VPN local</b> do Android. Não é uma VPN para outro país: o seu tráfego não passa por nenhum servidor, o seu endereço IP continua o mesmo e tudo é verificado no seu celular. Não tem conta, e o BlockedAd não coleta nenhum dado.</p>
+  <div class="box big"><p>Como os anúncios não são mais baixados, sites e apps costumam carregar mais rápido e gastar menos dados móveis.</p></div>
+
+  <h2 id="instalar">3. Bloqueie os anúncios em um minuto</h2>
+  <p>O BlockedAd não está no Google Play, porque o Google Play não permite apps que bloqueiam anúncios em outros apps. Você instala pela nossa página oficial de download:</p>
+  <div class="steps">
+   <div class="step"><p>Abra a <a href="https://blockedad.gumroad.com/l/app?ref=guide-pt">página de download</a> no seu celular, digite <b>0</b> como preço e o seu e-mail, e baixe o <b>blockedad.apk</b>. Não precisa de cartão.</p></div>
+   <div class="step"><p>Abra o arquivo baixado. Se o Android pedir, permita instalar desta fonte e volte.</p></div>
+   <div class="step"><p>Se o Play Protect sugerir uma verificação, aceite e depois toque em <span class="path">Instalar</span>.</p></div>
+   <div class="step"><p>Abra o BlockedAd, toque no botão grande e aceite o pedido de VPN com <span class="path">OK</span>. Pronto: os anúncios estão bloqueados em todo o seu celular.</p></div>
+  </div>
+  <p>Se depois algum app ou site não funcionar direito, libere-o no BlockedAd com um toque. Você também pode pausar o bloqueio por 5 minutos ou 1 hora.</p>
+
+  <div class="cta">
+   <h3>O BlockedAd é grátis</h3>
+   <p>Bloquear anúncios, rastreadores e sites perigosos é grátis para sempre. Sem root, sem conta, nada sai do seu celular. Funciona em todos os celulares Android (Android 8.0 ou mais recente).</p>
+   <a class="btn" href="https://blockedad.gumroad.com/l/app?ref=guide-pt"><svg><use href="#i-dl"/></svg> Baixe o BlockedAd grátis</a>
+   <p class="meta"><a href="https://github.com/BlockedAd/updates/releases/latest/download/blockedad.apk">Download direto do APK</a> · <a href="../../">Sobre o BlockedAd (em inglês)</a></p>
+  </div>
+
+  <h2 id="o-que">4. O que exatamente é bloqueado</h2>
+  <table class="cmp">
+   <tbody>
+    <tr><td>Anúncios em apps</td><td class="yes">Bloqueados</td></tr>
+    <tr><td>Anúncios em jogos</td><td class="yes">Bloqueados</td></tr>
+    <tr><td>Anúncios em todos os navegadores</td><td class="yes">Bloqueados</td></tr>
+    <tr><td>A maioria dos anúncios em tela cheia de outros apps</td><td class="yes">Bloqueados</td></tr>
+    <tr><td>Rastreadores</td><td class="yes">Bloqueados</td></tr>
+    <tr><td>Sites de golpe, phishing e malware</td><td class="yes">Bloqueados</td></tr>
+    <tr><td>Internet para os apps que você escolher (Firewall)</td><td class="yes">Bloqueada com o Pro</td></tr>
+    <tr><td>Apps novos até você liberar</td><td class="yes">Bloqueados com o Pro</td></tr>
+    <tr><td>Anúncios dentro do YouTube, Facebook e Instagram</td><td class="no">Não é possível</td></tr>
+   </tbody>
+  </table>
+  <p>Por que não YouTube, Facebook e Instagram? Esses apps enviam os anúncios dos mesmos servidores que os vídeos e as publicações. Bloquear esses servidores também pararia os vídeos e as publicações, então nenhum bloqueador desse tipo consegue tirar esses anúncios sem quebrar o app. Preferimos dizer isso com sinceridade em vez de prometer “100% dos anúncios”.</p>
+
+  <h2 id="pro">5. BlockedAd Pro: controle total do seu celular</h2>
+  <p>A versão grátis bloqueia anúncios, rastreadores e sites perigosos. O Pro vai além: você decide quais apps podem usar a internet, protege a sua família e vê exatamente o que cada app faz.</p>
+  <div class="pro">
+   <ul>
+    <li><b>Firewall.</b> Bloqueie a internet para qualquer app que você escolher. Um app que mostra anúncios em tela cheia, ou em que você simplesmente não confia, fica sem conexão.</li>
+    <li><b>Bloquear apps novos até você liberar.</b> Um app recém-instalado não consegue se conectar até você permitir, então o novo adware não tem nenhuma chance de mostrar anúncios.</li>
+    <li><b>Estatísticas por app.</b> Veja qual app contata servidores de publicidade e rastreamento, e com que frequência. O jeito mais rápido de achar o app por trás dos anúncios indesejados.</li>
+    <li><b>Modo família.</b> Protegido com PIN e com busca segura, para que as crianças fiquem protegidas de conteúdo impróprio.</li>
+    <li><b>Bloqueio programado.</b> Os apps escolhidos não conseguem se conectar nos horários que você definir, por exemplo jogos ou redes sociais à noite.</li>
+    <li><b>Sua própria lista de bloqueio e DNS criptografado.</b> Adicione os endereços que quiser bloquear e mantenha suas consultas DNS privadas.</li>
+    <li><b>Backup das suas configurações.</b> Salve as configurações em um arquivo e passe para um celular novo.</li>
+   </ul>
+   <div class="pro-buy">
+    <p class="pro-price"><b>14,99 €</b> por ano ou <b>49,99 €</b> uma única vez</p>
+    <p>Uma chave funciona em até 5 celulares. Teste todos os recursos Pro grátis por 7 dias no app, sem cartão.</p>
+    <a class="btn" href="https://blockedad.gumroad.com/l/fpfca?ref=guide-pt">Obtenha o BlockedAd Pro</a>
+   </div>
+  </div>
+
+  <h2 id="origem">6. Anúncios em tela cheia: elimine também a origem</h2>
+  <p>O BlockedAd para os anúncios, mas não pode desinstalar apps por você. Se de repente aparecem anúncios em tela cheia, tem um app que você instalou por trás. Removê-lo leva um minuto:</p>
+  <h3>Encontre o app</h3>
+  <p>Pense em quando os anúncios começaram e quais apps você instalou pouco antes. No BlockedAd Pro, as estatísticas por app mostram qual app contata servidores de publicidade sem parar. Se o anúncio chega como notificação, toque nela e segure: o Android mostra o nome do app que enviou.</p>
+  <h3>Remova o app</h3>
+  <p>Abra <span class="path">Configurações → Apps</span>, encontre o app e toque em <span class="path">Desinstalar</span>. Se um app não tem motivo para aparecer por cima de outros apps, confira também a permissão <span class="path">Sobrepor a outros apps</span> (em alguns celulares o nome é diferente) e desative.</p>
+  <h3>Anúncios como notificações do navegador</h3>
+  <p>Alguns sites enganam você para permitir notificações e depois enviam anúncios. No Chrome, abra <span class="path">⋮ → Configurações → Configurações do site → Notificações</span> e remova os sites que você não quer.</p>
+
+  <h2 id="perguntas">7. Perguntas</h2>
+  <details><summary>O BlockedAd é grátis mesmo?</summary><p>Sim. Bloquear anúncios, rastreadores e sites perigosos é grátis para sempre. O Pro é opcional.</p></details>
+  <details><summary>Bloquear anúncios é legal?</summary><p>Sim. Você decide o que é carregado no seu próprio celular.</p></details>
+  <details><summary>Preciso de root?</summary><p>Não. O BlockedAd funciona em todos os celulares Android com Android 8.0 ou mais recente, de qualquer marca.</p></details>
+  <details><summary>Gasta muita bateria?</summary><p>Não dá para notar. O BlockedAd só confere endereços, e menos anúncios significa menos dados para baixar.</p></details>
+  <details><summary>Ainda vejo anúncios. O que posso fazer?</summary><p>Confira se a proteção está ativada no BlockedAd. Depois feche o app ou a aba do navegador e abra de novo.</p></details>
+  <details><summary>Fiquei sem internet depois de ativar o BlockedAd. O que posso fazer?</summary><p>Confira a opção “DNS particular” do seu celular: <span class="path">Configurações → Rede e Internet → DNS particular</span>, no Samsung <span class="path">Configurações → Conexões → Mais configurações de conexão → DNS privado</span>. Se tiver um nome de host escrito ali, escolha <span class="path">Automático</span> ou <span class="path">Desativado</span>.</p></details>
+  <details><summary>Posso usar o BlockedAd junto com outra VPN?</summary><p>Não. O Android só permite uma VPN por vez.</p></details>
+  <details><summary>Um app parou de funcionar. O que eu faço?</summary><p>Alguns apps não funcionam quando o servidor de publicidade deles não responde. Libere esse app no BlockedAd com um toque e ele volta a funcionar.</p></details>
+  <p style="margin-top:28px;font-size:15px;color:var(--muted)">This guide in English: <a href="../../how-to-block-ads-on-android/">How to block ads on Android</a></p>
+
+ </div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="logo" href="../../"><img src="https://blockedad.github.io/img/icon.png" alt=""><span>BlockedAd</span></a>
+  <span>Perguntas: <a href="mailto:blockedad@hotmail.com">blockedad@hotmail.com</a></span>
+  <a href="https://github.com/BlockedAd/updates">GitHub</a>
+ </div>
+</footer>
+<script>
+(function(){
+ var t,end;
+ function set(id){t=id?document.getElementById(id):null;end=Date.now()+3000}
+ function stop(){t=null}
+ ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,stop,{passive:true,capture:true})});
+ addEventListener('hashchange',function(){set(location.hash.slice(1))});
+ addEventListener('load',function(){end=Date.now()+3000});
+ addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)set(a.getAttribute('href').slice(1))});
+ addEventListener('scroll',function(){
+  if(!t||Date.now()>end)return;
+  var m=parseFloat(getComputedStyle(t).scrollMarginTop)||0;
+  if(Math.abs(t.getBoundingClientRect().top-m)>2)t.scrollIntoView();
+ },{passive:true});
+ set(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
