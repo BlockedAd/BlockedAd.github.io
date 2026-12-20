@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /lists/
+Disallow: /version.json
 
 Sitemap: https://blockedad.github.io/sitemap.xml

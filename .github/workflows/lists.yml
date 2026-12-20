@@ -1,0 +1,67 @@
+# Copies the blocklists and the version file that the BlockedAd app downloads from
+# raw.githubusercontent.com / easylist.to to this site once a day. The app uses these
+# copies only when the original address cannot be reached (for example in China).
+name: Mirror blocklists
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-lists
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download lists
+        run: |
+          set -u
+          mkdir -p lists
+          fetch() { # file url minimum-lines
+            if curl -fsSL --retry 3 --max-time 120 -A "BlockedAd-Mirror" -o "lists/$1.new" "$2" \
+               && [ "$(grep -vc '^[#!]' "lists/$1.new")" -ge "$3" ]; then
+              mv "lists/$1.new" "lists/$1"
+            else
+              echo "::warning::$1 not updated"
+              rm -f "lists/$1.new"
+            fi
+          }
+          fetch blocklist_adaway.txt      https://raw.githubusercontent.com/AdAway/adaway.github.io/master/hosts.txt 1000
+          fetch blocklist_popups.txt      https://raw.githubusercontent.com/BlockedAd/updates/main/blocklist_popups.txt 20
+          fetch blocklist_1hosts_lite.txt https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/domains.txt 1000
+          fetch blocklist_easyprivacy.txt https://easylist.to/easylist/easyprivacy.txt 1000
+          fetch blocklist_nocoin.txt      https://raw.githubusercontent.com/hoshsadiq/adblock-nocoin-list/master/hosts.txt 100
+          fetch blocklist_balkan.txt      https://raw.githubusercontent.com/BlockedAd/updates/main/blocklist_balkan.txt 50
+
+      - name: Copy version file
+        run: |
+          set -u
+          if curl -fsSL --retry 3 -o version.new https://raw.githubusercontent.com/BlockedAd/updates/main/version.json \
+             && python3 -c "import json,sys; json.load(open('version.new'))"; then
+            # Point to the APK on this site when it is the same file (GitHub downloads are blocked in some countries).
+            local_sha=$(sha256sum download/blockedad.apk | cut -d' ' -f1)
+            python3 - "$local_sha" <<'EOF'
+          import json, sys
+          v = json.load(open("version.new"))
+          if v.get("sha256", "").lower() == sys.argv[1]:
+              v["apkUrl"] = "https://blockedad.github.io/download/blockedad.apk"
+          json.dump(v, open("version.json", "w"))
+          EOF
+          fi
+          rm -f version.new
+
+      - name: Save changes
+        run: |
+          git add lists version.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Daily copy of blocklists"
+          git push
