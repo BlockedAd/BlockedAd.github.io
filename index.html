@@ -117,6 +117,8 @@ details p{color:var(--muted);margin:12px 0 0}
 /* final cta */
 .final{text-align:center;background:radial-gradient(700px 350px at 50% 100%,rgba(28,127,74,.45),transparent 70%)}
 .final img{width:96px;height:96px;border-radius:24px;margin-bottom:22px;box-shadow:0 10px 40px rgba(28,127,74,.6)}
+.sub.one{max-width:none;text-wrap:pretty}
+@media (min-width:720px){.sub.one{font-size:min(18px,calc((100vw - 66px)/42.2))}}
 .final .sub{margin-left:auto;margin-right:auto}
 footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
@@ -264,7 +266,7 @@ footer a{color:var(--muted)}
  <div class="wrap">
   <div class="kicker">Install</div>
   <h2>Ready in one minute</h2>
-  <p class="sub" style="max-width:none;text-wrap:pretty">BlockedAd isn't on Google Play, because Google Play doesn't allow ad blockers for other apps.</p>
+  <p class="sub one">BlockedAd isn't on Google Play, because Google Play doesn't allow ad blockers for other apps.</p>
   <div class="steps">
    <div class="step"><p>Open the <a href="https://blockedad.gumroad.com/l/app?ref=website">download page</a>, enter <b>0</b> as the price and your email, tap <b>Get</b>. No card needed.</p></div>
    <div class="step"><p>Open <b>blockedad.apk</b>. If Android asks, allow installing from this source.</p></div>
